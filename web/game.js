@@ -2,6 +2,7 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { Track } from './track.js';
 import { createCar, rollWheels, disposeCar, CAR_SHAPES } from './cars.js';
+import { buildBrowserRoster, readSelectedCar, saveSelectedCar, saveBestLap } from './roster.js';
 
 const $ = (id) => document.getElementById(id);
 const ui = {
@@ -449,7 +450,7 @@ function renderGrid() {
 function selectCar(id) {
   if (!cars[id] || id === selectedId) return;
   selectedId = id;
-  if (bridge) bridge.selectCar(id);
+  if (bridge) bridge.selectCar(id); else saveSelectedCar(id);
   buildPlayer();
   buildRivals();
   updateShowroomSelection();
@@ -660,7 +661,7 @@ function updateRace(dt) {
     player.s -= track.length;
     const lapTime = raceTime - lapStart;
     lapStart = raceTime;
-    if (bridge) bridge.setBestLap(selectedId, lapTime);
+    if (bridge) bridge.setBestLap(selectedId, lapTime); else saveBestLap(selectedId, lapTime);
     spec.best = spec.best > 0 ? Math.min(spec.best, lapTime) : lapTime;
     player.lap++;
     ui.lap.textContent = `${Math.min(player.lap, LAPS)}/${LAPS}`;
@@ -936,8 +937,12 @@ async function boot() {
       speed: Number(car.speed), accel: Number(car.accel), grip: Number(car.grip),
       handling: Number(car.handling), best: Number(car.best) || 0
     }));
-    selectedId = Math.max(0, Math.min(cars.length - 1, Number(bridge.selectedCar) || 0));
+  } else {
+    // Plain browser (GitHub Pages): use the bundled roster and local records.
+    cars = buildBrowserRoster();
   }
+  const savedSelection = bridge ? Number(bridge.selectedCar) || 0 : readSelectedCar();
+  selectedId = Math.max(0, Math.min(cars.length - 1, savedSelection));
   setupScene();
   if (cars.length !== 50) {
     ui.loading.querySelector('.loader-text').textContent = 'The native bridge did not provide 50 cars.';

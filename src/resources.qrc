@@ -8,6 +8,7 @@
         <file alias="web/cars.js">../web/cars.js</file>
         <file alias="web/track.js">../web/track.js</file>
         <file alias="web/game.js">../web/game.js</file>
+        <file alias="web/roster.js">../web/roster.js</file>
         <file alias="web/vendor/qwebchannel.js">../web/vendor/qwebchannel.js</file>
         <file alias="web/vendor/three.module.js">../web/vendor/three.module.js</file>
         <file alias="web/vendor/three.core.js">../web/vendor/three.core.js</file>

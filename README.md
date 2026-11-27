@@ -4,6 +4,8 @@ A native Linux 3D die-cast racer: fifty distinct Hot Wheels-style cars, a showro
 
 ## Play
 
+- In a browser: [excellogalihs.github.io/hotstreak](https://excellogalihs.github.io/hotstreak/). No install needed; best laps and the selected car are saved locally in the browser.
+- The same page ships inside the native Qt app. There, all car data and lap records come from the C++ backend instead of browser storage.
 - All 50 cars are on screen when the app opens. Arrow keys change the highlighted car, **Enter** starts a race. Drag to orbit the showroom; scroll to zoom in and out.
 - Three laps against seven rivals. Boost pads refill the boost meter; jump pads launch the car; the big loop is part of the track. Grandstands are packed with cheering fans.
 - Best lap times are saved per car.
@@ -34,6 +36,10 @@ build/hotstreak      # run locally
 ```
 
 Requires `qt6-base`, `qt6-declarative`, `qt6-webengine`, `qt6-wayland`, `make` and a C++ compiler — all standard on Omarchy.
+
+## Web deployment
+
+`.github/workflows/pages.yml` publishes the `web/` directory to GitHub Pages whenever `main` changes. The page is fully self-contained (Three.js is vendored), so it works offline and under the `/hotstreak/` subpath. `web/roster.js` mirrors the native roster for standalone play.
 
 ## How it is put together
 

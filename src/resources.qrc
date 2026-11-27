@@ -1,0 +1,17 @@
+<RCC>
+    <qresource prefix="/">
+        <file alias="Main.qml">Main.qml</file>
+        <file alias="i18n/en.json">i18n/en.json</file>
+        <file alias="i18n/da.json">i18n/da.json</file>
+        <file alias="web/index.html">../web/index.html</file>
+        <file alias="web/style.css">../web/style.css</file>
+        <file alias="web/cars.js">../web/cars.js</file>
+        <file alias="web/track.js">../web/track.js</file>
+        <file alias="web/game.js">../web/game.js</file>
+        <file alias="web/vendor/qwebchannel.js">../web/vendor/qwebchannel.js</file>
+        <file alias="web/vendor/three.module.js">../web/vendor/three.module.js</file>
+        <file alias="web/vendor/three.core.js">../web/vendor/three.core.js</file>
+        <file alias="web/vendor/addons/environments/RoomEnvironment.js">../web/vendor/addons/environments/RoomEnvironment.js</file>
+        <file alias="web/vendor/addons/geometries/RoundedBoxGeometry.js">../web/vendor/addons/geometries/RoundedBoxGeometry.js</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Hot Streak
+Name[da]=Hot Streak
+Comment=3D die-cast racer with a fifty-car garage
+Comment[da]=3D løb med støbte biler og en garage med halvtreds biler
+Exec=hotstreak
+Icon=hotstreak
+Terminal=false
+Categories=Game;ArcadeGame;
+StartupWMClass=hotstreak

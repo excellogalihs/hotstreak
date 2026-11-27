@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hot Streak</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+<script src="./vendor/qwebchannel.js"></script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<div id="loading">
+  <div class="loader-mark">HOT<br>STREAK</div>
+  <div class="loader-text" data-i18n="Warming up the engines…">Warming up the engines…</div>
+</div>
+
+<main id="garage" class="screen hidden">
+  <header class="garage-head">
+    <div class="brand">
+      <div class="brand-title">HOT <span>STREAK</span></div>
+      <div class="brand-sub" data-i18n="50 die-cast machines · one orange track">50 die-cast machines · one orange track</div>
+    </div>
+    <div class="garage-count"><b>50</b> <span data-i18n="CARS">CARS</span></div>
+  </header>
+
+  <section class="garage-left panel">
+    <div class="panel-title" data-i18n="YOUR GARAGE">YOUR GARAGE</div>
+    <input id="search" type="search" data-i18n-placeholder="Search cars" placeholder="Search cars" autocomplete="off">
+    <div id="carGrid" class="car-grid"></div>
+    <div class="panel-foot" data-i18n="← → choose · Enter race · Ctrl+? help">← → choose · Enter race · Ctrl+? help</div>
+  </section>
+
+  <section class="garage-right">
+    <div id="detail" class="panel detail">
+      <div class="detail-top">
+        <div id="detailNumber" class="detail-number">01</div>
+        <div>
+          <div id="detailSeries" class="detail-series">SPEED KINGS</div>
+          <div id="detailName" class="detail-name">Blaze Runner</div>
+          <div id="detailBody" class="detail-body">supercar</div>
+        </div>
+      </div>
+      <div class="stats" id="stats"></div>
+      <div class="best-line"><span data-i18n="BEST LAP">BEST LAP</span> <b id="detailBest">--:--.--</b></div>
+      <button id="startBtn" class="primary" data-i18n="START RACE">START RACE</button>
+      <div class="detail-foot" data-i18n="Drag to orbit · scroll to zoom">Drag to orbit · scroll to zoom</div>
+    </div>
+  </section>
+</main>
+
+<main id="race" class="screen hidden">
+  <div id="hudStats" class="panel hud-stats">
+    <div class="hud-item"><span class="hud-label" data-i18n="LAP">LAP</span><b id="hudLap">1/3</b></div>
+    <div class="hud-item"><span class="hud-label" data-i18n="TIME">TIME</span><b id="hudTime">0:00.00</b></div>
+    <div class="hud-item"><span class="hud-label" data-i18n="BEST">BEST</span><b id="hudBest">--:--.--</b></div>
+    <div class="hud-item"><span class="hud-label" data-i18n="POS">POS</span><b id="hudPos">1/8</b></div>
+  </div>
+
+  <div id="hudSpeed" class="panel hud-speed">
+    <div class="hud-label" data-i18n="SPEED">SPEED</div>
+    <div class="speed-row"><b id="hudSpeedValue">0</b><span>KM/H</span></div>
+    <div class="meter"><div id="speedBar"></div></div>
+    <div class="hud-label boost-label" data-i18n="BOOST">BOOST</div>
+    <div class="meter boost"><div id="boostBar"></div></div>
+  </div>
+
+  <div id="hudName" class="car-tag">BLAZE RUNNER</div>
+  <canvas id="minimap" width="230" height="170"></canvas>
+
+  <div id="message" class="message"></div>
+  <div id="countIn" class="count-in"></div>
+
+  <div id="pause" class="center-card hidden">
+    <h2 data-i18n="PAUSED">PAUSED</h2>
+    <p data-i18n="P resume · R restart · G garage">P resume · R restart · G garage</p>
+    <button id="resumeBtn" class="primary" data-i18n="RESUME">RESUME</button>
+  </div>
+
+  <div id="results" class="center-card hidden">
+    <h2 data-i18n="RACE COMPLETE">RACE COMPLETE</h2>
+    <div class="result-line"><span data-i18n="RACE TIME">RACE TIME</span><b id="resultTime">0:00.00</b></div>
+    <div class="result-line"><span data-i18n="BEST LAP">BEST LAP</span><b id="resultBest">0:00.00</b></div>
+    <div class="result-line"><span data-i18n="FINISH">FINISH</span><b id="resultPos">1/8</b></div>
+    <div class="button-row">
+      <button id="againBtn" class="primary" data-i18n="RACE AGAIN">RACE AGAIN</button>
+      <button id="toGarageBtn" class="secondary" data-i18n="GARAGE">GARAGE</button>
+    </div>
+  </div>
+
+  <div id="raceHint" class="race-hint" data-i18n="W gas · S brake · A D steer · Space drift · Shift boost · P pause">W gas · S brake · A D steer · Space drift · Shift boost · P pause</div>
+</main>
+
+<script type="module" src="./game.js"></script>
+</body>
+</html>
